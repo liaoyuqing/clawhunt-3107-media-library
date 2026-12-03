@@ -1,0 +1,7 @@
+﻿CONTROL 1 exit=1 red=true restored=true
+CONTROL 2 exit=1 red=true restored=true
+CONTROL 3 exit=1 red=true restored=true
+CONTROL 4 exit=1 red=true restored=true
+RESTORE exit=0
+ALL 4 CONTROLS WENT RED
+EXIT=0

@@ -1,0 +1,44 @@
+# 反向对照 1：去掉「替代文本为空时上传按钮禁用」
+文件: src/components/UploadDialog.tsx
+注入: disabled={!canUpload}
+改为: disabled={false}
+命令: npx vitest run src/__tests__/ac1-alt-disabled.spec.tsx
+期望: 测试失败（退出码非 0）
+实测退出码: 1
+判定: 变红，符合预期
+还原后与原文一致: true
+失败用例（摘自输出）:
+  × AC1 替代文本为空时上传按钮为禁用状态 > 选了合法文件但替代文本为空时，上传按钮禁用并给出原因 703ms
+  × AC1 替代文本为空时上传按钮为禁用状态 > 替代文本只含空白字符时仍视为空，按钮保持禁用 408ms
+  FAIL  src/__tests__/ac1-alt-disabled.spec.tsx > AC1 替代文本为空时上传按钮为禁用状态 > 选了合法文件但替代文本为空时，上传按钮禁用并给出原因
+  AssertionError: expected false to be true // Object.is equality
+  FAIL  src/__tests__/ac1-alt-disabled.spec.tsx > AC1 替代文本为空时上传按钮为禁用状态 > 替代文本只含空白字符时仍视为空，按钮保持禁用
+  AssertionError: expected false to be true // Object.is equality
+--- 输出尾部 ---
+       |                                ^
+     29|     expect(screen.getByTestId('start-upload')).toHaveAttribute('disabl…
+     30|     expect(screen.getByTestId('upload-disabled-reason').textContent).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/ac1-alt-disabled.spec.tsx > AC1 替代文本为空时上传按钮为禁用状态 > 替代文本只含空白字符时仍视为空，按钮保持禁用
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/__tests__/ac1-alt-disabled.spec.tsx:40:32
+     38|     await user.type(alt, '   ');
+     39|     expect(screen.getByTestId('alt-counter').textContent).toBe('3/60');
+     40|     expect(isUploadDisabled()).toBe(true);
+       |                                ^
+     41|     await user.click(screen.getByTestId('start-upload'));
+     42|     expect(getUploadRequestCount()).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+

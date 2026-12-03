@@ -1,0 +1,33 @@
+﻿
+ RUN  v3.2.4 E:/AI接单/Clawhunt/delivery/work/3107/repo
+
+ ✓ src/__tests__/safety-guards.spec.ts (5 tests) 19ms
+ ✓ src/__tests__/ac3-delete-references.spec.tsx (4 tests) 1070ms
+   ✓ AC3 删除被引用媒体时弹窗列出引用页面名称 > 点击删除后被引用媒体弹出受阻弹窗，逐条列出三个引用页面名称  493ms
+ ✓ src/__tests__/media-grid.spec.tsx (4 tests) 1095ms
+   ✓ 媒体库列表与 MediaPicker > 按文件名搜索会实时缩小结果集  378ms
+   ✓ 媒体库列表与 MediaPicker > MediaPicker 选择一张图后把结果回传给调用方  355ms
+ ✓ src/__tests__/crop-presets.spec.tsx (3 tests) 1531ms
+   ✓ 裁剪预设与裁剪参数提交 > 四种固定比例预设切换后裁剪框比例与预期一致  716ms
+   ✓ 裁剪预设与裁剪参数提交 > 裁剪参数随上传请求提交，前端不生成派生图  587ms
+ ✓ src/__tests__/ac2-size-limit.spec.tsx (5 tests) 2210ms
+   ✓ AC2 选择 6MB 图片时前端直接提示超限且不发出上传请求 > 6MB 图片被立即拦截并提示超过上限  764ms
+   ✓ AC2 选择 6MB 图片时前端直接提示超限且不发出上传请求 > 超限文件不进入上传队列，点击上传按钮也不会发出请求  439ms
+   ✓ AC2 选择 6MB 图片时前端直接提示超限且不发出上传请求 > 恰好在 5MB 上限的文件可以通过校验（判据不是一律拦截）  323ms
+   ✓ AC2 选择 6MB 图片时前端直接提示超限且不发出上传请求 > 5MB 加 1 字节即被拦截（边界右侧）  304ms
+   ✓ AC2 选择 6MB 图片时前端直接提示超限且不发出上传请求 > 拖拽进来的 6MB 文件同样被拦截  376ms
+ ✓ src/__tests__/upload-progress.spec.tsx (3 tests) 2365ms
+   ✓ 上传进度：分片、百分比与失败重试 > 假进度源可确定推进到 100%，上传完成后列表刷新  1005ms
+   ✓ 上传进度：分片、百分比与失败重试 > 上传失败时展示失败原因，点击重试后成功  614ms
+   ✓ 上传进度：分片、百分比与失败重试 > 多选时逐张上传，每张都有独立进度  743ms
+ ✓ src/__tests__/ac1-alt-disabled.spec.tsx (4 tests) 3068ms
+   ✓ AC1 替代文本为空时上传按钮为禁用状态 > 选了合法文件但替代文本为空时，上传按钮禁用并给出原因  673ms
+   ✓ AC1 替代文本为空时上传按钮为禁用状态 > 替代文本只含空白字符时仍视为空，按钮保持禁用  436ms
+   ✓ AC1 替代文本为空时上传按钮为禁用状态 > 替代文本上限 60 字，超长输入被输入框自身截断  1659ms
+
+ Test Files  7 passed (7)
+      Tests  28 passed (28)
+   Start at  03:01:57
+   Duration  63.39s (transform 20.99s, setup 5.72s, collect 281.62s, tests 11.36s, environment 28.45s, prepare 2.28s)
+
+EXIT=0

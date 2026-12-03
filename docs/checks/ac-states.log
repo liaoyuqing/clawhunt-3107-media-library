@@ -1,0 +1,30 @@
+# 机器可读状态表：AC编号|状态项|期望值|实测值|证据文件
+# 实测值来自下方证据文件里的真实运行结果，不是手工估计；由 npm run evidence 复核格式与一致性。
+AC1|替代文本为空时上传按钮 disabled 属性|true|true|docs/checks/vitest-ac1.log
+AC1|替代文本仅含空格时上传按钮 disabled 属性|true|true|docs/checks/vitest-ac1.log
+AC1|填写替代文本后上传按钮 disabled 属性|false|false|docs/checks/vitest-ac1.log
+AC1|替代文本计数器（输入 6 字）|6/60|6/60|docs/checks/vitest-ac1.log
+AC1|禁用原因文案包含「替代文本不能为空」|true|true|docs/checks/vitest-ac1.log
+AC1|替代文本为空时点击上传的上传请求次数|0|0|docs/checks/vitest-ac1.log
+AC1|截图 02 画面中开始上传按钮的状态|disabled|disabled|docs/evidence/02-upload-alt-blank.png
+AC2|6MB 文件被拦截的提示文案包含「超过 5 MB 上限」|true|true|docs/checks/vitest-ac2.log
+AC2|6MB 文件大小展示值|6.00 MB|6.00 MB|docs/checks/vitest-ac2.log
+AC2|6MB 文件触发的上传请求次数|0|0|docs/checks/vitest-ac2.log
+AC2|6MB 文件是否进入上传队列|false|false|docs/checks/vitest-ac2.log
+AC2|5242880 字节边界文件是否放行|true|true|docs/checks/vitest-ac2.log
+AC2|5242881 字节文件是否被拦截|true|true|docs/checks/vitest-ac2.log
+AC2|拖拽 6MB 文件触发的上传请求次数|0|0|docs/checks/vitest-ac2.log
+AC2|截图 04 画面中超限提示条数量|1|1|docs/evidence/04-size-limit.png
+AC3|受阻弹窗标题|无法删除：媒体正被引用|无法删除：媒体正被引用|docs/checks/vitest-ac3.log
+AC3|弹窗内引用页面条目数|3|3|docs/checks/vitest-ac3.log
+AC3|引用页面名称列表|关于我们、活动详情-1123、招聘页|关于我们、活动详情-1123、招聘页|docs/checks/vitest-ac3.log
+AC3|受阻时删除按钮 disabled 属性|true|true|docs/checks/vitest-ac3.log
+AC3|受阻时的删除请求次数|0|0|docs/checks/vitest-ac3.log
+AC3|未被引用媒体删除后的删除请求次数|1|1|docs/checks/vitest-ac3.log
+AC3|截图 05 画面中列出的引用页面名称数|3|3|docs/evidence/05-delete-blocked.png
+ENV|tsc --noEmit 退出码|0|0|docs/checks/tsc.log
+ENV|vite build 退出码|0|0|docs/checks/build.log
+ENV|vitest 用例总数|28|28|docs/checks/vitest-all.log
+ENV|vitest spec 文件数|7|7|docs/checks/vitest-all.log
+ENV|反向对照全部变红数量|4|4|docs/checks/reverse-controls.log
+ENV|src 内 localStorage 与 sessionStorage 命中数|0|0|docs/checks/vitest-all.log

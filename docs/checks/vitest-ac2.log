@@ -1,0 +1,14 @@
+﻿
+ RUN  v3.2.4 E:/AI接单/Clawhunt/delivery/work/3107/repo
+
+ ✓ src/__tests__/ac2-size-limit.spec.tsx (5 tests) 1842ms
+   ✓ AC2 选择 6MB 图片时前端直接提示超限且不发出上传请求 > 6MB 图片被立即拦截并提示超过上限  544ms
+   ✓ AC2 选择 6MB 图片时前端直接提示超限且不发出上传请求 > 超限文件不进入上传队列，点击上传按钮也不会发出请求  433ms
+   ✓ AC2 选择 6MB 图片时前端直接提示超限且不发出上传请求 > 5MB 加 1 字节即被拦截（边界右侧）  305ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  03:03:50
+   Duration  32.14s (transform 10.67s, setup 419ms, collect 21.45s, tests 1.84s, environment 1.17s, prepare 463ms)
+
+EXIT=0

@@ -1,0 +1,38 @@
+{
+  "name": "clawhunt-3107-media-library",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "会员空间平台官网媒体库页面与 MediaPicker（mock 数据）",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:ac1": "vitest run src/__tests__/ac1-alt-disabled.spec.tsx",
+    "test:ac2": "vitest run src/__tests__/ac2-size-limit.spec.tsx",
+    "test:ac3": "vitest run src/__tests__/ac3-delete-references.spec.tsx",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "reverse": "node scripts/reverse-controls.mjs",
+    "evidence": "node scripts/verify-evidence.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tdesign-react": "1.19.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "16.1.0",
+    "@testing-library/user-event": "14.6.1",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "@vitejs/plugin-react": "4.3.4",
+    "jsdom": "26.1.0",
+    "playwright-core": "1.61.1",
+    "typescript": "5.7.3",
+    "vite": "6.3.5",
+    "vitest": "3.2.4"
+  }
+}

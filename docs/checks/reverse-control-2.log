@@ -1,0 +1,46 @@
+# 反向对照 2：去掉「文件大小超过上限的本地预检」
+文件: src/lib/validation.ts
+注入: if (file.size > MAX_UPLOAD_BYTES) {
+改为: if (false) {
+命令: npx vitest run src/__tests__/ac2-size-limit.spec.tsx
+期望: 测试失败（退出码非 0）
+实测退出码: 1
+判定: 变红，符合预期
+还原后与原文一致: true
+失败用例（摘自输出）:
+  × AC2 选择 6MB 图片时前端直接提示超限且不发出上传请求 > 6MB 图片被立即拦截并提示超过上限 1548ms
+  [0m×[0m
+  [0m×[0m
+  × AC2 选择 6MB 图片时前端直接提示超限且不发出上传请求 > 超限文件不进入上传队列，点击上传按钮也不会发出请求 1311ms
+  [0m×[0m
+  [0m×[0m
+  × AC2 选择 6MB 图片时前端直接提示超限且不发出上传请求 > 5MB 加 1 字节即被拦截（边界右侧） 1284ms
+  [0m×[0m
+--- 输出尾部 ---
+            [36m>[39m
+              [0m1600[0m
+              [0m×[0m
+              [0m900[0m
+              [0m · [0m
+              [0m717 KB[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"media-tags"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"t-tag t-tag--default t-tag--dark t-size-s"[39m
+                [33mdata...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/__tests__/ac2-size-limit.spec.tsx:68:36
+     66|     await openDialogAndFillAlt();
+     67|     dropFiles([makeImageFile('dragged-hall.png', SIX_MB)]);
+     68|     const rejection = await screen.findByTestId('rejection-item');
+       |                                    ^
+     69|     expect(rejection.textContent).toContain('超过 5 MB 上限');
+     70|     expect(getUploadRequestCount()).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+

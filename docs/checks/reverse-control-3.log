@@ -1,0 +1,44 @@
+# 反向对照 3：去掉「删除受阻弹窗的引用页面列表」
+文件: src/components/DeleteDialog.tsx
+注入: const blocked = references.length > 0;
+改为: const blocked = false;
+命令: npx vitest run src/__tests__/ac3-delete-references.spec.tsx
+期望: 测试失败（退出码非 0）
+实测退出码: 1
+判定: 变红，符合预期
+还原后与原文一致: true
+失败用例（摘自输出）:
+  × AC3 删除被引用媒体时弹窗列出引用页面名称 > 点击删除后被引用媒体弹出受阻弹窗，逐条列出三个引用页面名称 337ms
+  [0m×[0m
+  × AC3 删除被引用媒体时弹窗列出引用页面名称 > 受阻弹窗的删除按钮禁用，且不产生删除请求 140ms
+  FAIL  src/__tests__/ac3-delete-references.spec.tsx > AC3 删除被引用媒体时弹窗列出引用页面名称 > 点击删除后被引用媒体弹出受阻弹窗，逐条列出三个引用页面名称
+  [0m×[0m
+  FAIL  src/__tests__/ac3-delete-references.spec.tsx > AC3 删除被引用媒体时弹窗列出引用页面名称 > 受阻弹窗的删除按钮禁用，且不产生删除请求
+--- 输出尾部 ---
+     20| 
+     21|     expect(screen.getByText('无法删除：媒体正被引用')).toBeInTheDocument();
+       |                   ^
+     22|     expect(screen.getAllByTestId('reference-item')).toHaveLength(3);
+     23|     expect(screen.getByTestId('reference-name-page-about').textContent…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/ac3-delete-references.spec.tsx > AC3 删除被引用媒体时弹窗列出引用页面名称 > 受阻弹窗的删除按钮禁用，且不产生删除请求
+Error: expect(element).toHaveAttribute("disabled") // element.hasAttribute("disabled")
+
+Expected the element to have attribute:
+  disabled
+Received:
+  null
+ ❯ src/__tests__/ac3-delete-references.spec.tsx:39:21
+     37| 
+     38|     const confirm = screen.getByTestId('confirm-delete');
+     39|     expect(confirm).toHaveAttribute('disabled');
+       |                     ^
+     40|     await user.click(confirm);
+     41|     expect(getDeleteRequestCount()).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+

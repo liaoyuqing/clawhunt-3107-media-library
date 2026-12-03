@@ -1,0 +1,20 @@
+# 正向复跑（反向对照全部还原之后）
+命令: npx vitest run src/__tests__/ac1-alt-disabled.spec.tsx
+期望: 通过（退出码 0）
+实测退出码: 0
+
+
+ RUN  v3.2.4 E:/AI接单/Clawhunt/delivery/work/3107/repo
+
+ ✓ src/__tests__/ac1-alt-disabled.spec.tsx (4 tests) 2603ms
+   ✓ AC1 替代文本为空时上传按钮为禁用状态 > 选了合法文件但替代文本为空时，上传按钮禁用并给出原因  558ms
+   ✓ AC1 替代文本为空时上传按钮为禁用状态 > 替代文本只含空白字符时仍视为空，按钮保持禁用  381ms
+   ✓ AC1 替代文本为空时上传按钮为禁用状态 > 替代文本上限 60 字，超长输入被输入框自身截断  1380ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  03:08:03
+   Duration  33.53s (transform 11.23s, setup 430ms, collect 22.86s, tests 2.60s, environment 1.16s, prepare 257ms)
+
+
+
