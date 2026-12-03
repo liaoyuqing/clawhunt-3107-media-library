@@ -13,8 +13,7 @@ export const FRAME_ASPECT = 1.5;
 export const CROP_PRESETS: CropPreset[] = [
   { id: '16:9', label: '16:9 横幅', ratio: 16 / 9 },
   { id: '4:3', label: '4:3 卡片', ratio: 4 / 3 },
-  { id: '1:1', label: '1:1 标识', ratio: 1 },
-  { id: '2:3', label: '2:3 海报', ratio: 2 / 3 },
+  { id: '1:1', label: '1:1 logo', ratio: 1 },
   { id: 'free', label: '自由比例', ratio: null },
 ];
 

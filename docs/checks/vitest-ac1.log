@@ -1,14 +1,13 @@
 ﻿
  RUN  v3.2.4 E:/AI接单/Clawhunt/delivery/work/3107/repo
 
- ✓ src/__tests__/ac1-alt-disabled.spec.tsx (4 tests) 3109ms
-   ✓ AC1 替代文本为空时上传按钮为禁用状态 > 选了合法文件但替代文本为空时，上传按钮禁用并给出原因  952ms
-   ✓ AC1 替代文本为空时上传按钮为禁用状态 > 替代文本只含空白字符时仍视为空，按钮保持禁用  437ms
-   ✓ AC1 替代文本为空时上传按钮为禁用状态 > 替代文本上限 60 字，超长输入被输入框自身截断  1419ms
+ ✓ src/__tests__/ac1-alt-disabled.spec.tsx (4 tests) 1984ms
+   ✓ AC1 替代文本为空时上传按钮为禁用状态 > 选了合法文件但替代文本为空时，上传按钮禁用并给出原因  417ms
+   ✓ AC1 替代文本为空时上传按钮为禁用状态 > 替代文本上限 60 字，超长输入被输入框自身截断  1069ms
 
  Test Files  1 passed (1)
       Tests  4 passed (4)
-   Start at  03:03:06
-   Duration  38.69s (transform 12.75s, setup 643ms, collect 26.04s, tests 3.11s, environment 1.20s, prepare 288ms)
+   Start at  03:57:09
+   Duration  26.81s (transform 7.77s, setup 394ms, collect 17.31s, tests 1.98s, environment 1.53s, prepare 236ms)
 
 EXIT=0

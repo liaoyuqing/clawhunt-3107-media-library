@@ -18,9 +18,18 @@ describe('裁剪预设与裁剪参数提交', () => {
     setMockLatency(0);
   });
 
-  it('四种固定比例预设切换后裁剪框比例与预期一致', async () => {
+  it('预设共四项（三个固定比例 + 自由比例），切换后裁剪框比例与预期一致', async () => {
     const user = userEvent.setup();
     await openDialog(user);
+
+    const buttons = screen.getAllByTestId(/^preset-/);
+    expect(buttons).toHaveLength(4);
+    expect(buttons.map((node) => node.textContent?.trim())).toEqual([
+      '16:9 横幅',
+      '4:3 卡片',
+      '1:1 logo',
+      '自由比例',
+    ]);
 
     const box = screen.getByTestId('crop-box');
     expect(Number(box.getAttribute('data-ratio'))).toBeCloseTo(16 / 9, 3);
@@ -33,9 +42,6 @@ describe('裁剪预设与裁剪参数提交', () => {
     const square = screen.getByTestId('crop-box');
     expect(Number(square.getAttribute('data-ratio'))).toBeCloseTo(1, 3);
     expect(square.getAttribute('data-preset')).toBe('1:1');
-
-    await user.click(screen.getByTestId('preset-2:3'));
-    expect(Number(screen.getByTestId('crop-box').getAttribute('data-ratio'))).toBeCloseTo(2 / 3, 3);
   });
 
   it('自由比例下改宽高，裁剪框比例随之换算', async () => {

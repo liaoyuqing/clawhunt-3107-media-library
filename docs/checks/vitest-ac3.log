@@ -1,12 +1,12 @@
 ﻿
  RUN  v3.2.4 E:/AI接单/Clawhunt/delivery/work/3107/repo
 
- ✓ src/__tests__/ac3-delete-references.spec.tsx (4 tests) 816ms
-   ✓ AC3 删除被引用媒体时弹窗列出引用页面名称 > 点击删除后被引用媒体弹出受阻弹窗，逐条列出三个引用页面名称  358ms
+ ✓ src/__tests__/ac3-delete-references.spec.tsx (4 tests) 777ms
+   ✓ AC3 删除被引用媒体时弹窗列出引用页面名称 > 点击删除后被引用媒体弹出受阻弹窗，逐条列出三个引用页面名称  330ms
 
  Test Files  1 passed (1)
       Tests  4 passed (4)
-   Start at  03:04:29
-   Duration  29.99s (transform 9.41s, setup 498ms, collect 19.62s, tests 816ms, environment 1.25s, prepare 431ms)
+   Start at  03:58:14
+   Duration  27.33s (transform 9.36s, setup 358ms, collect 19.40s, tests 777ms, environment 829ms, prepare 190ms)
 
 EXIT=0

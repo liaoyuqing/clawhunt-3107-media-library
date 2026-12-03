@@ -8,35 +8,35 @@
 判定: 变红，符合预期
 还原后与原文一致: true
 失败用例（摘自输出）:
-  × 裁剪预设与裁剪参数提交 > 四种固定比例预设切换后裁剪框比例与预期一致 320ms
-  × 裁剪预设与裁剪参数提交 > 自由比例下改宽高，裁剪框比例随之换算 185ms
-  FAIL  src/__tests__/crop-presets.spec.tsx > 裁剪预设与裁剪参数提交 > 四种固定比例预设切换后裁剪框比例与预期一致
+  × 裁剪预设与裁剪参数提交 > 预设共四项（三个固定比例 + 自由比例），切换后裁剪框比例与预期一致 322ms
+  × 裁剪预设与裁剪参数提交 > 自由比例下改宽高，裁剪框比例随之换算 220ms
+  FAIL  src/__tests__/crop-presets.spec.tsx > 裁剪预设与裁剪参数提交 > 预设共四项（三个固定比例 + 自由比例），切换后裁剪框比例与预期一致
   AssertionError: expected 1.5 to be close to 1.7777777777777777, received difference is 0.2777777777777777, but expected 0.0005
   FAIL  src/__tests__/crop-presets.spec.tsx > 裁剪预设与裁剪参数提交 > 自由比例下改宽高，裁剪框比例随之换算
   AssertionError: expected 1.5 to be close to 0.75, received difference is 0.75, but expected 0.005
 --- 输出尾部 ---
 
- FAIL  src/__tests__/crop-presets.spec.tsx > 裁剪预设与裁剪参数提交 > 四种固定比例预设切换后裁剪框比例与预期一致
+ FAIL  src/__tests__/crop-presets.spec.tsx > 裁剪预设与裁剪参数提交 > 预设共四项（三个固定比例 + 自由比例），切换后裁剪框比例与预期一致
 AssertionError: expected 1.5 to be close to 1.7777777777777777, received difference is 0.2777777777777777, but expected 0.0005
- ❯ src/__tests__/crop-presets.spec.tsx:26:52
-     24| 
-     25|     const box = screen.getByTestId('crop-box');
-     26|     expect(Number(box.getAttribute('data-ratio'))).toBeCloseTo(16 / 9,…
+ ❯ src/__tests__/crop-presets.spec.tsx:35:52
+     33| 
+     34|     const box = screen.getByTestId('crop-box');
+     35|     expect(Number(box.getAttribute('data-ratio'))).toBeCloseTo(16 / 9,…
        |                                                    ^
-     27|     expect(box.getAttribute('data-preset')).toBe('16:9');
-     28| 
+     36|     expect(box.getAttribute('data-preset')).toBe('16:9');
+     37| 
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
 
  FAIL  src/__tests__/crop-presets.spec.tsx > 裁剪预设与裁剪参数提交 > 自由比例下改宽高，裁剪框比例随之换算
 AssertionError: expected 1.5 to be close to 0.75, received difference is 0.75, but expected 0.005
- ❯ src/__tests__/crop-presets.spec.tsx:49:79
-     47|     fireEvent.change(widthInput, { target: { value: '50' } });
-     48|     // 画框 3:2，宽 50%（150px）、高 100%（200px）→ 0.75
-     49|     expect(Number(screen.getByTestId('crop-box').getAttribute('data-ra…
+ ❯ src/__tests__/crop-presets.spec.tsx:55:79
+     53|     fireEvent.change(widthInput, { target: { value: '50' } });
+     54|     // 画框 3:2，宽 50%（150px）、高 100%（200px）→ 0.75
+     55|     expect(Number(screen.getByTestId('crop-box').getAttribute('data-ra…
        |                                                                               ^
-     50|     expect(screen.getByTestId('crop-desc').textContent).toContain('fre…
-     51|   });
+     56|     expect(screen.getByTestId('crop-desc').textContent).toContain('fre…
+     57|   });
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
 

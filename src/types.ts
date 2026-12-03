@@ -19,7 +19,7 @@ export interface MediaReference {
   pagePath: string;
 }
 
-export type CropPresetId = '16:9' | '4:3' | '1:1' | '2:3' | 'free';
+export type CropPresetId = '16:9' | '4:3' | '1:1' | 'free';
 
 export interface CropRect {
   x: number;
